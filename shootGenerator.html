@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Photo Mood Generator</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #111;
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        text-align: center;
+    }
+
+    .container {
+        max-width: 600px;
+        padding: 40px;
+    }
+
+    h1 {
+        font-size: 40px;
+        margin-bottom: 10px;
+        letter-spacing: 2px;
+    }
+
+    p {
+        opacity: 0.8;
+        margin-bottom: 30px;
+    }
+
+    button {
+        background: #c19a6b;
+        border: none;
+        padding: 12px 25px;
+        font-size: 16px;
+        cursor: pointer;
+        border-radius: 8px;
+        color: #111;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.05);
+        background: #d4b08a;
+    }
+
+    .result {
+        margin-top: 30px;
+        padding: 20px;
+        border: 1px solid rgba(255,255,255,0.2);
+        border-radius: 10px;
+        min-height: 80px;
+    }
+
+    .mood {
+        font-size: 24px;
+        font-weight: bold;
+        margin-bottom: 10px;
+        color: #c19a6b;
+    }
+
+    .desc {
+        font-size: 16px;
+        opacity: 0.9;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Photo Mood Generator</h1>
+    <p>Click to generate your next photography style inspiration</p>
+
+    <button onclick="generateMood()">Generate Mood</button>
+
+    <div class="result" id="result">
+        <div class="mood">Your mood will appear here</div>
+        <div class="desc">Press the button to get inspired</div>
+    </div>
+</div>
+
+<script>
+const moods = [
+    {
+        name: "Grainy & Warm",
+        desc: "Soft film texture, warm tones, nostalgic storytelling with natural imperfections."
+    },
+    {
+        name: "Dark & Moody",
+        desc: "Deep shadows, dramatic lighting, emotional and cinematic atmosphere."
+    },
+    {
+        name: "Classic & Timeless",
+        desc: "Clean composition, balanced light, elegant and professional portrait style."
+    },
+    {
+        name: "Golden Hour",
+        desc: "Warm sunset glow, soft highlights, and dreamy natural light portraits."
+    }
+];
+
+function generateMood() {
+    const randomIndex = Math.floor(Math.random() * moods.length);
+    const mood = moods[randomIndex];
+
+    document.getElementById("result").innerHTML = `
+        <div class="mood">${mood.name}</div>
+        <div class="desc">${mood.desc}</div>
+    `;
+}
+</script>
+
+<a href="fromScratch.html" style="color:#c19a6b; display:block; text-align:center; margin-top:30px;">
+    ← Back to Photography Portfolio
+</a>
+
+</body>
+</html>
